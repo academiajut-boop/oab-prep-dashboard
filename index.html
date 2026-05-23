@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAB Prep — Centro de Controle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">
+        <div class="logo-icon">⚖️</div>
+        <div>
+          <div class="logo-text">OAB<span>Prep</span></div>
+          <div class="logo-sub">Centro de Controle</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">Menu</div>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="study">
+        <span class="nav-icon">📚</span>
+        <span>Estudar</span>
+      </button>
+      <button class="nav-item" data-page="timer">
+        <span class="nav-icon">⏱️</span>
+        <span>Cronômetro</span>
+      </button>
+      <button class="nav-item" data-page="schedule">
+        <span class="nav-icon">📅</span>
+        <span>Cronograma</span>
+      </button>
+      <button class="nav-item" data-page="progress">
+        <span class="nav-icon">📈</span>
+        <span>Progresso</span>
+        <span class="nav-badge">3</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Configurações</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="exam-countdown">
+        <div class="exam-countdown-label">Faltam</div>
+        <div class="exam-countdown-days" id="daysCountdown">187</div>
+        <div class="exam-countdown-sub">dias para a prova</div>
+        <div class="exam-date-badge">15 de Nov</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+        <p class="topbar-subtitle" id="pageSubtitle">Bem-vindo de volta! Continuar estudando.</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm">📥 Importar</button>
+        <button class="btn btn-gold btn-sm">Começar Sessão</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="dashboard">
+      <!-- MOTIVATIONAL BANNER -->
+      <div class="motivation-banner">
+        <div>
+          <div class="motivation-quote">"A perseverança é o caminho do êxito."</div>
+          <div class="motivation-author">— Carlos Drummond de Andrade</div>
+        </div>
+        <div class="motivation-right">
+          <div class="motivation-days" id="motivationDays">187</div>
+          <div class="motivation-days-label">DIAS RESTANTES</div>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card gold">
+          <div class="stat-card-accent"></div>
+          <div class="stat-icon">📖</div>
+          <div class="stat-value">24</div>
+          <div class="stat-label">Matérias Estudadas</div>
+          <div class="stat-trend up">↑ 3 esta semana</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="stat-card-accent"></div>
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-value">156h</div>
+          <div class="stat-label">Horas de Estudo</div>
+          <div class="stat-trend up">↑ 12h esta semana</div>
+        </div>
+        <div class="stat-card sky">
+          <div class="stat-card-accent"></div>
+          <div class="stat-icon">✅</div>
+          <div class="stat-value">87%</div>
+          <div class="stat-label">Taxa de Acerto</div>
+          <div class="stat-trend up">↑ 5% esta semana</div>
+        </div>
+        <div class="stat-card lilac">
+          <div class="stat-card-accent"></div>
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value">1.240</div>
+          <div class="stat-label">Questões Resolvidas</div>
+          <div class="stat-trend up">↑ 180 esta semana</div>
+        </div>
+      </div>
+
+      <!-- GRID LAYOUT -->
+      <div class="grid-65-35">
+        <!-- LEFT: TODAY & SUBJECTS -->
+        <div>
+          <!-- TODAY BOX -->
+          <div class="today-section">
+            <div class="today-title">Hoje</div>
+            <div class="today-grid">
+              <div class="today-item">
+                <div class="today-item-label">Meta de Horas</div>
+                <div class="today-item-value">3h</div>
+                <div class="today-item-sub">2.5h completadas</div>
+              </div>
+              <div class="today-item">
+                <div class="today-item-label">Questões</div>
+                <div class="today-item-value">42</div>
+                <div class="today-item-sub">de 50 planejadas</div>
+              </div>
+              <div class="today-item">
+                <div class="today-item-label">Pontos XP</div>
+                <div class="today-item-value">1.850</div>
+                <div class="today-item-sub">+420 em 1h</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBJECTS -->
+          <div class="card mb-6">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Matérias em Foco</div>
+                <div class="card-subtitle">Seu progresso hoje</div>
+              </div>
+              <button class="btn btn-ghost btn-sm">Ver Tudo →</button>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-card-header">
+                <div class="subject-name">Direito Constitucional</div>
+                <div class="subject-badges">
+                  <span class="priority-dot priority-high"></span>
+                  <span class="badge badge-gold">Alta Prioridade</span>
+                </div>
+              </div>
+              <div class="subject-progress-info">
+                <span>Progresso: <span class="subject-progress-pct">68%</span></span>
+                <span>12/18 tópicos</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 68%"></div>
+              </div>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-card-header">
+                <div class="subject-name">Direito Administrativo</div>
+                <div class="subject-badges">
+                  <span class="priority-dot priority-mid"></span>
+                  <span class="badge badge-gold">Média Prioridade</span>
+                </div>
+              </div>
+              <div class="subject-progress-info">
+                <span>Progresso: <span class="subject-progress-pct">52%</span></span>
+                <span>9/18 tópicos</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 52%"></div>
+              </div>
+            </div>
+
+            <div class="subject-card">
+              <div class="subject-card-header">
+                <div class="subject-name">Direito Civil</div>
+                <div class="subject-badges">
+                  <span class="priority-dot priority-low"></span>
+                  <span class="badge badge-sage">Baixa Prioridade</span>
+                </div>
+              </div>
+              <div class="subject-progress-info">
+                <span>Progresso: <span class="subject-progress-pct">81%</span></span>
+                <span>16/20 tópicos</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill green" style="width: 81%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LEVEL & REVIEW -->
+        <div>
+          <!-- LEVEL DISPLAY -->
+          <div class="level-display">
+            <div class="level-badge">12</div>
+            <div class="level-info">
+              <div class="level-name">Paladino da Lei</div>
+              <div class="level-xp">8.240 / 10.000 XP</div>
+              <div class="xp-bar-wrap">
+                <div class="xp-bar" style="width: 82.4%"></div>
+              </div>
+            </div>
+            <div class="streak-badge">
+              <div class="streak-num">🔥 12</div>
+              <div class="streak-label">Dia Sequência</div>
+            </div>
+          </div>
+
+          <!-- REVIEW QUEUE -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Fila de Revisão</div>
+                <div class="card-subtitle">Próximas a revisar</div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-urgency now">🔴</div>
+              <div class="review-info">
+                <div class="review-subject">Direito Penal - Crimes</div>
+                <div class="review-date">Revisar AGORA - 2 dias atrasado</div>
+              </div>
+              <div class="review-actions">
+                <button class="btn btn-danger btn-xs">Revisar</button>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-urgency week">🟡</div>
+              <div class="review-info">
+                <div class="review-subject">Direito Tributário</div>
+                <div class="review-date">Revisar esta semana</div>
+              </div>
+              <div class="review-actions">
+                <button class="btn btn-outline btn-xs">Agendar</button>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-urgency month">🔵</div>
+              <div class="review-info">
+                <div class="review-subject">Direito Processual Civil</div>
+                <div class="review-date">Revisar este mês</div>
+              </div>
+              <div class="review-actions">
+                <button class="btn btn-outline btn-xs">Agendar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMER PAGE -->
+    <div class="page" id="timer">
+      <div class="card mb-6">
+        <div class="timer-display">
+          <div class="timer-time" id="timerDisplay">00:00:00</div>
+          <div class="timer-subject-display">Estudando: <span id="timerSubject">Direito Constitucional</span></div>
+        </div>
+
+        <div style="padding: 24px;">
+          <div class="timer-form">
+            <div class="form-group">
+              <label class="form-label">Matéria</label>
+              <select class="form-select" id="subjectSelect">
+                <option>Direito Constitucional</option>
+                <option>Direito Administrativo</option>
+                <option>Direito Civil</option>
+                <option>Direito Penal</option>
+                <option>Direito Tributário</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duração (minutos)</label>
+              <input type="number" class="form-input" id="timerMinutes" value="60" min="1" max="180">
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="timer-btn timer-btn-secondary" id="timerReset">↻</button>
+            <button class="timer-btn timer-btn-play" id="timerToggle">▶</button>
+            <button class="timer-btn timer-btn-secondary" id="timerPause">⏸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDY PAGE -->
+    <div class="page" id="study">
+      <div class="card mb-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sessões de Estudo Recentes</div>
+            <div class="card-subtitle">Seu histórico de estudos</div>
+          </div>
+        </div>
+
+        <div id="sessionHistory">
+          <div class="session-row">
+            <div class="session-dot" style="background: #5FC185;"></div>
+            <div class="session-info">
+              <div class="session-subject">Direito Constitucional - Capítulo 3</div>
+              <div class="session-meta">Hoje • 14:30 - 15:45 • 42 questões resolvidas</div>
+            </div>
+            <div class="session-time">1h 15m</div>
+          </div>
+          <div class="session-row">
+            <div class="session-dot" style="background: var(--gold);"></div>
+            <div class="session-info">
+              <div class="session-subject">Direito Administrativo - Revisão</div>
+              <div class="session-meta">Hoje • 13:00 - 13:50 • 28 questões resolvidas</div>
+            </div>
+            <div class="session-time">50m</div>
+          </div>
+          <div class="session-row">
+            <div class="session-dot" style="background: var(--sky-mid);"></div>
+            <div class="session-info">
+              <div class="session-subject">Direito Civil - Contratos</div>
+              <div class="session-meta">Ontem • 20:00 - 22:15 • 55 questões resolvidas</div>
+            </div>
+            <div class="session-time">2h 15m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE PAGE -->
+    <div class="page" id="schedule">
+      <div class="card mb-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Seu Cronograma</div>
+            <div class="card-subtitle">Planejamento semanal</div>
+          </div>
+        </div>
+        <p style="color: var(--ink-xlight); margin-bottom: 16px;">Segunda a Sexta • 2-3 horas diárias</p>
+        <canvas id="scheduleChart" height="80"></canvas>
+      </div>
+    </div>
+
+    <!-- PROGRESS PAGE -->
+    <div class="page" id="progress">
+      <div class="card mb-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Evolução Semanal</div>
+            <div class="card-subtitle">Estatísticas dos últimos 7 dias</div>
+          </div>
+        </div>
+        <canvas id="progressChart" height="80"></canvas>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div class="page" id="settings">
+      <div class="card mb-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Configurações</div>
+            <div class="card-subtitle">Personalize sua experiência</div>
+          </div>
+        </div>
+
+        <div class="form-group mb-6">
+          <label class="form-label">Nome de Usuário</label>
+          <input type="text" class="form-input" value="Estudante OAB" id="userName">
+        </div>
+
+        <div class="form-group mb-6">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" value="estudante@oab.com" id="userEmail">
+        </div>
+
+        <div class="form-group mb-6">
+          <label class="form-label">Data da Prova</label>
+          <input type="date" class="form-input" id="examDate" value="2026-11-15">
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-gold" id="saveBtnSettings">💾 Salvar Configurações</button>
+          <button class="btn btn-outline" id="resetBtnSettings">🔄 Resetar Dados</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
